@@ -1,0 +1,328 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111b;
+  --bg-soft: #0f1d2d;
+  --panel: rgba(9, 20, 31, 0.88);
+  --line: rgba(246, 194, 96, 0.24);
+  --text: #edf3f8;
+  --muted: #94a9bb;
+  --accent: #f6c260;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(246, 194, 96, 0.16), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(64, 140, 255, 0.14), transparent 28%),
+    var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+button,
+textarea,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) 1fr;
+}
+
+.sidebar,
+.workspace {
+  padding: 24px;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(6, 14, 22, 0.96), rgba(9, 17, 27, 0.78));
+}
+
+.brand-block h1,
+.hero-plane h2 {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.brand-block h1 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+}
+
+.hero-plane h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.panel {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+}
+
+.panel h2,
+.panel h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+textarea,
+input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 9, 14, 0.65);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 9, 14, 0.65);
+  color: var(--text);
+}
+
+button {
+  margin-top: 18px;
+  border: none;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: #101722;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workspace {
+  display: grid;
+  gap: 24px;
+}
+
+.hero-plane {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  min-height: 180px;
+  padding: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.graph-panel {
+  min-height: 280px;
+  grid-column: span 2;
+}
+
+.graph-canvas {
+  position: relative;
+  min-height: 380px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    rgba(7, 16, 26, 0.7);
+  background-size: 32px 32px, 32px 32px, auto;
+}
+
+.graph-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.graph-edge path {
+  fill: none;
+  stroke: rgba(246, 194, 96, 0.45);
+  stroke-width: 2;
+}
+
+.graph-edge text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.graph-edge.is-selected path {
+  stroke: var(--accent);
+}
+
+.graph-edge.is-invalid path {
+  stroke: #ff7d66;
+}
+
+.issue-hint-svg {
+  fill: #ffb3a3;
+}
+
+.graph-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid rgba(246, 194, 96, 0.28);
+  background: rgba(9, 20, 31, 0.94);
+  color: var(--text);
+  text-align: left;
+  cursor: grab;
+}
+
+.graph-node strong {
+  font-size: 0.92rem;
+}
+
+.graph-node.is-preview {
+  pointer-events: none;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar button {
+  margin-top: 0;
+}
+
+.node-list,
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.node-list li,
+.plain-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.node-list li:first-child,
+.plain-list li:first-child {
+  border-top: none;
+}
+
+.node-list li {
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.node-list li:hover,
+.node-list li.is-selected {
+  background: rgba(246, 194, 96, 0.1);
+  transform: translateX(4px);
+}
+
+.node-list li.is-invalid,
+.plain-list li.is-invalid {
+  border-left: 3px solid #ff7d66;
+  padding-left: 12px;
+  background: rgba(255, 125, 102, 0.08);
+}
+
+.graph-node.is-invalid {
+  border-color: #ff7d66;
+  box-shadow: inset 0 0 0 1px rgba(255, 125, 102, 0.4);
+}
+
+.graph-node.is-selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(246, 194, 96, 0.4);
+}
+
+.issue-hint {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  color: #ffb3a3;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.inspector-controls {
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+
+.inspector-toolbar {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.validation-list li {
+  justify-content: flex-start;
+}
+
+.action-list li button {
+  width: 100%;
+  text-align: left;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-panel {
+    grid-column: span 1;
+  }
+
+  .hero-plane {
+    flex-direction: column;
+    align-items: start;
+  }
+}

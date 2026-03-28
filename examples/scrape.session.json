@@ -1,0 +1,6 @@
+{
+  "goal": "Scrape a competitor changelog and analyze recurring product themes.",
+  "context": "We need a compact market scan for weekly planning.",
+  "constraints": ["Use built-in scrape and analysis capabilities"],
+  "successCriteria": ["Summarize top themes"]
+}

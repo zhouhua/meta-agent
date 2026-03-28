@@ -1,0 +1,6 @@
+{
+  "goal": "Research how agent builders validate workflow safety.",
+  "context": "Prepare notes for an internal architecture review.",
+  "constraints": ["Use public web sources", "Prefer concise output"],
+  "successCriteria": ["Produce an executive summary"]
+}

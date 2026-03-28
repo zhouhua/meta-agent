@@ -1,0 +1,6 @@
+{
+  "goal": "Review a metrics snapshot that needs human approval before summarization.",
+  "context": "The leadership team wants an approval gate on reporting.",
+  "constraints": ["Keep a visible approval branch"],
+  "successCriteria": ["Return a validated summary or fallback note"]
+}
